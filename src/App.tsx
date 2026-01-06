@@ -68,13 +68,12 @@ const App = () => {
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='flex justify-center h-16 items-center'>
             <div className='flex items-center gap-2'>
-              <div
-                className={`p-2 rounded-lg bg-indigo-400/20`}
-              >
+              <div className={`p-2 rounded-lg bg-indigo-400/20`}>
                 <Rocket className={COLORS.accent} size={24} />
               </div>
               <span className='text-xl font-bold tracking-tight text-white'>
-                LAUNCHPAD<span className={COLORS.accent}>ALPHA</span>
+                LAUNCHPAD
+                <span className={`${COLORS.accent} font-light`}>ALPHA</span>
               </span>
             </div>
           </div>
@@ -83,33 +82,32 @@ const App = () => {
 
       {/* Hero Section */}
       <main className='pt-32 pb-20 px-4'>
-        <div className='max-w-5xl mx-auto text-center'>
-
+        <div className='max-w-5xl mx-auto md:text-center'>
           <h1 className='text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight'>
             Bridging the gap between <br />
-            <span className='text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400'>
+            <span className='text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-cyan-400'>
               Creation & Adoption.
             </span>
           </h1>
 
           <p className='text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed'>
-            The research-driven ecosystem for launching experiments and prototypes. We are
-            currently in private development. Join the waitlist to get early
-            access to the Alpha stream.
+            The research-driven ecosystem for launching experiments and
+            prototypes. We are currently in private development. Join the
+            waitlist to get early access to the Alpha stream.
           </p>
 
           {/* Wishlist Form */}
-          <div className='max-w-md mx-auto mb-16'>
+          <div className='max-w-lg mx-auto mb-16'>
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className='relative group'>
                 <div
-                  className={`relative flex items-center p-1.5 rounded-2xl border ${COLORS.border} bg-slate-900 shadow-2xl`}
+                  className={`relative md:flex items-center p-1 rounded-2xl border ${COLORS.border} bg-slate-900 shadow-lg shadow-indigo-500/20`}
                 >
                   <input
                     type='email'
                     required
                     placeholder='Enter your explorer email...'
-                    className='flex-1 bg-transparent px-4 py-3 text-white focus:outline-none placeholder:text-slate-600'
+                    className='flex-1 bg-transparent px-4 py-3 text-white focus:outline-none placeholder:text-slate-600 '
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={isSubmitting}
@@ -117,7 +115,7 @@ const App = () => {
                   <button
                     type='submit'
                     disabled={isSubmitting}
-                    className={`px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-bold rounded-xl transition-all flex items-center gap-2 shadow-lg shadow-indigo-500/20`}
+                    className={`px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white font-bold rounded-xl transition-all flex items-center justify-center w-full gap-2 shadow-lg shadow-indigo-500/20 md:w-auto`}
                   >
                     {isSubmitting ? 'Syncing...' : 'Join Wishlist'}
                     {!isSubmitting && <Send size={18} />}
@@ -192,27 +190,17 @@ const App = () => {
 
       {/* Footer */}
       <footer
-        className={`border-t ${COLORS.border} py-12 px-4 bg-slate-950 mt-20`}
+        className={`border-t ${COLORS.border} py-12 px-4 bg-slate-950 md:mt-20`}
       >
         <div className='max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8'>
           <div className='flex items-center gap-2 opacity-30'>
             <Rocket size={18} />
-            <span className='font-bold tracking-tight'>LAUNCHPAD ALPHA</span>
-          </div>
-          <div className='flex gap-8 text-sm text-slate-500'>
-            <span className='hover:text-white transition-colors cursor-default'>
-              Privacy
-            </span>
-            <span className='hover:text-white transition-colors cursor-default'>
-              Terms
-            </span>
-            <span className='hover:text-white transition-colors cursor-default'>
-              Whitepaper
+            <span className='font-bold tracking-tight text-white'>
+              LAUNCHPAD<span className='font-light'>ALPHA</span>
             </span>
           </div>
-          <p className='text-xs text-slate-600'>
-            © 2025 Experimental Research Division.
-          </p>
+
+          <p className='text-xs text-slate-600'>© 2026 Launchpad.</p>
         </div>
       </footer>
     </div>
